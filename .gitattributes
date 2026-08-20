@@ -1,0 +1,13 @@
+# 文本文件统一使用 LF 换行（提交时自动转换，避免跨平台换行符噪音）
+* text=auto eol=lf
+
+# 二进制文件不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.hbc binary
+*.abc binary

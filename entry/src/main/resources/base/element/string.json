@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "MindGlowDiary应用"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "MindGlowDiary主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "心晴日记"
+    },
+    {
+      "name": "write_imagevideo_reason",
+      "value": "需要保存图片到本地相册"
+    },
+    {
+      "name": "read_imagevideo_reason",
+      "value": "需要读取本地图片"
+    }
+  ]
+}

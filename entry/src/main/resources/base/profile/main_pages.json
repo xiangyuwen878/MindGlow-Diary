@@ -1,0 +1,12 @@
+{
+  "src": [
+    "ui/pages/MainPage",
+    "ui/pages/HomePage",
+    "ui/pages/CategoryPage",
+    "ui/pages/MonthDetailPage",
+    "ui/pages/DetailPage",
+    "ui/pages/EditPage",
+    "ui/pages/QuoteManagePage",
+    "ui/pages/QuoteEditPage"
+  ]
+}

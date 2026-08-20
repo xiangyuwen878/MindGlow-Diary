@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Lenovo\\.ohos\\config\\default_MindGlowDiary_rmVojsWgIs8Zjr3XbBfh6lmpbwKrdhOW2kfjDRgMehk=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BCDDC041E2C52BCEA980F71A67136866F07C875CEAE69650AB5FD9E36580B8AC695C78D48B1673D",
+          "profile": "C:\\Users\\Lenovo\\.ohos\\config\\default_MindGlowDiary_rmVojsWgIs8Zjr3XbBfh6lmpbwKrdhOW2kfjDRgMehk=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Lenovo\\.ohos\\config\\default_MindGlowDiary_rmVojsWgIs8Zjr3XbBfh6lmpbwKrdhOW2kfjDRgMehk=.p12",
+          "storePassword": "0000001BCC1DE5E8A4955AAC4B445C54E4E07D5C0F2B61BFEA189320B19D8E10281A6B7C5C4BED71137E76"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.1(21)",
+        "compatibleSdkVersion": "6.0.0(20)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
