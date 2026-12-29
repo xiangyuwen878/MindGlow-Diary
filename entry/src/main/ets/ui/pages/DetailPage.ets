@@ -354,12 +354,15 @@ export struct DetailPage {
     const filePath: string = cacheDir + '/' + fileName
     hilog.info(DOMAIN, TAG, 'saveBufferToTempFile: filePath=' + filePath)
     try {
-      const stream = fs.createStreamSync(filePath, 'w+')
-      stream.writeSync(buffer)
-      stream.closeSync()
-      hilog.info(DOMAIN, TAG, 'saveBufferToTempFile: createStream+writeSync OK, size=' + buffer.byteLength)
+      const stream: fs.Stream = await fs.createStream(filePath, 'w+')
+      try {
+        await stream.write(buffer)
+      } finally {
+        await stream.close()
+      }
+      hilog.info(DOMAIN, TAG, 'saveBufferToTempFile: write OK, size=' + buffer.byteLength)
     } catch (writeErr) {
-      hilog.error(DOMAIN, TAG, 'saveBufferToTempFile: createStream+writeSync failed, error=' + JSON.stringify(writeErr))
+      hilog.error(DOMAIN, TAG, 'saveBufferToTempFile: write failed, error=' + JSON.stringify(writeErr))
       throw new Error(JSON.stringify(writeErr))
     }
     hilog.info(DOMAIN, TAG, 'saveBufferToTempFile: returning path=' + filePath)
