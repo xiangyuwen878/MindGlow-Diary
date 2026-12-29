@@ -216,11 +216,13 @@ export struct ImportExportComponent {
       }
 
       if (uris.length > 0) {
-        let file: fs.File | null = null;
         try {
-          file = fs.openSync(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, jsonContent);
-          fs.closeSync(file);
+          const file: fs.File = await fs.open(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+          try {
+            await fs.write(file.fd, jsonContent);
+          } finally {
+            await fs.close(file);
+          }
           this.exportProgress = 100;
           appStateManager.recordOperation(OperationType.EXPORT);
           const totalMsg = quotes.length > 0
@@ -228,12 +230,6 @@ export struct ImportExportComponent {
             : `导出成功！共导出 ${memos.length} 条笔记`;
           this.safeShowToast(totalMsg);
         } catch (e) {
-          if (file) {
-            try {
-              fs.closeSync(file);
-            } catch {
-            }
-          }
           this.safeShowToast('文件写入失败');
         }
       } else {
